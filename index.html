@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивный клиент для проверки возможностей GREEN-API. Тестовое задание DevOps разработчика.">
+    <title>GREEN-API Web Client - DevOps Task</title>
+    
+    <!-- Modern Typography: Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Link to custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-accent">GREEN</span>-API
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon theme-toggle-btn" title="Переключить тему">
+                    <!-- Clean SVG icons from Lucide -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </button>
+                <div class="header-badge">DevOps Web Client</div>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="app-main">
+            <!-- Left Column: Control Panel -->
+            <section class="control-panel">
+                
+                <!-- Credentials Section -->
+                <div class="glass-card credentials-card">
+                    <h2 class="card-title">Параметры инстанса</h2>
+                    <div class="input-group">
+                        <label for="apiUrl">API URL</label>
+                        <input type="url" id="apiUrl" value="https://api.green-api.com" placeholder="https://api.green-api.com" autocomplete="on">
+                    </div>
+                    <div class="input-group">
+                        <label for="idInstance">idInstance <span class="required">*</span></label>
+                        <input type="text" id="idInstance" placeholder="Например: 1101000001" required autocomplete="on">
+                    </div>
+                    <div class="input-group">
+                        <label for="apiTokenInstance">apiTokenInstance <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="text" id="apiTokenInstance" placeholder="Введите ваш токен доступа" required autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Actions Section -->
+                <div class="glass-card action-group-card">
+                    <h2 class="card-title">Состояние аккаунта</h2>
+                    <div class="button-row">
+                        <button id="btn-getSettings" class="btn btn-primary" type="button">
+                            <span class="btn-text">getSettings</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                        <button id="btn-getStateInstance" class="btn btn-primary" type="button">
+                            <span class="btn-text">getStateInstance</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Send Message Section -->
+                <div class="glass-card message-card">
+                    <h2 class="card-title">Отправка сообщения</h2>
+                    <div class="input-group">
+                        <label for="msg-phone">Получатель (номер телефона) <span class="required">*</span></label>
+                        <input type="tel" id="msg-phone" placeholder="Например: 77771234567" autocomplete="off">
+                        <span id="msg-phone-preview" class="input-preview"></span>
+                        <span class="input-hint">Цифры номера без знака "+"</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="msg-body">Текст сообщения <span class="required">*</span></label>
+                        <textarea id="msg-body" placeholder="Введите текст сообщения... (Например: Hello World!)" rows="3"></textarea>
+                    </div>
+                    <button id="btn-sendMessage" class="btn btn-success" type="button">
+                        <span class="btn-text">sendMessage</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </div>
+
+                <!-- Send File Section -->
+                <div class="glass-card file-card">
+                    <h2 class="card-title">Отправка файла по URL</h2>
+                    <div class="input-group">
+                        <label for="file-phone">Получатель (номер телефона) <span class="required">*</span></label>
+                        <input type="tel" id="file-phone" placeholder="Например: 77771234567" autocomplete="off">
+                        <span id="file-phone-preview" class="input-preview"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="file-url">Ссылка на файл <span class="required">*</span></label>
+                        <input type="url" id="file-url" placeholder="https://my.site.com/img/horse.png" autocomplete="off">
+                    </div>
+                    <button id="btn-sendFileByUrl" class="btn btn-success" type="button">
+                        <span class="btn-text">sendFileByUrl</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Response Panel -->
+            <section class="response-panel">
+                <div class="glass-card console-card">
+                    <div class="console-header">
+                        <h2>Ответ сервера</h2>
+                        <button id="btn-copy" class="btn-icon" title="Скопировать в буфер" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="console-body">
+                        <pre id="response-output" class="empty-state">Ожидание выполнения запроса...</pre>
+                    </div>
+                    <div class="console-footer">
+                        <span id="response-status" class="status-indicator inactive">Нет запросов</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <p>GREEN-API Web DevOps Client &copy; 2026. Разработано для демонстрации API-методов.</p>
+        </footer>
+    </div>
+
+    <!-- Link to client application script -->
+    <script src="app.js" defer></script>
+</body>
+</html>
